@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convierte temperaturas de Celsius a Fahrenheit y viceversa.">
+  <title>Conversor de temperaturas</title>
+  <style>
+    :root { color-scheme:dark; --bg:#10121b; --text:#f5f3ff; --muted:#a9abc0; --accent:#a78bfa; --line:#ffffff20; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:var(--text); background:radial-gradient(ellipse at 80% 15%,#2e2850 0,transparent 38%),var(--bg); }
+    header { padding:18px clamp(18px,5vw,72px); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .brand { font-weight:800; letter-spacing:.04em; }
+    nav { display:flex; gap:10px; }
+    nav a { color:var(--muted); text-decoration:none; padding:10px 14px; border-radius:10px; }
+    nav a:hover, nav a.active { color:white; background:#ffffff12; }
+    main { width:min(620px,90%); margin:7vh auto; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-size:.78rem; font-weight:700; }
+    h1 { font-size:clamp(2.2rem,6vw,3.5rem); margin:12px 0 8px; }
+    .intro { color:var(--muted); line-height:1.6; margin-bottom:28px; }
+    .converter { padding:clamp(22px,5vw,38px); border:1px solid var(--line); border-radius:24px; background:linear-gradient(145deg,#202438ee,#171a26ee); box-shadow:0 24px 80px #0005; }
+    label { display:block; font-weight:650; margin:18px 0 8px; }
+    input,select { width:100%; padding:14px 15px; border:1px solid #ffffff27; border-radius:12px; background:#111522; color:var(--text); font:inherit; outline:none; }
+    input:focus,select:focus { border-color:var(--accent); box-shadow:0 0 0 3px #a78bfa25; }
+    button { width:100%; border:0; border-radius:12px; padding:15px; margin-top:24px; background:var(--accent); color:#171226; font:inherit; font-weight:800; cursor:pointer; }
+    button:hover { filter:brightness(1.08); }
+    .result { min-height:76px; margin-top:22px; padding:18px; border-radius:14px; background:#ffffff0b; border:1px solid var(--line); }
+    .result small { display:block; color:var(--muted); margin-bottom:6px; }
+    #resultado { font-size:1.45rem; font-weight:800; overflow-wrap:anywhere; }
+    .back { display:inline-block; margin-top:22px; color:var(--muted); text-decoration:none; }
+    footer { color:#777b91; text-align:center; padding:24px 16px; font-size:.85rem; }
+  </style>
+  <script src="temperaturas.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">PROYECTO WEB</div>
+    <nav aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a class="active" href="temperaturas.html">Segunda parcial</a>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow">Segunda parcial · JavaScript</div>
+    <h1>Conversor de temperaturas</h1>
+    <p class="intro">Convierte de Celsius a Fahrenheit o de Fahrenheit a Celsius. Escribe el valor y selecciona la conversión que necesitas.</p>
+    <section class="converter">
+      <form id="formulario">
+        <label for="temperatura">Temperatura</label>
+        <input type="number" id="temperatura" step="any" placeholder="Ej. 25" inputmode="decimal">
+        <label for="conversion">Tipo de conversión</label>
+        <select id="conversion">
+          <option value="c-f">Celsius a Fahrenheit (°C → °F)</option>
+          <option value="f-c">Fahrenheit a Celsius (°F → °C)</option>
+        </select>
+        <button type="submit">Convertir temperatura</button>
+      </form>
+      <div class="result" aria-live="polite">
+        <small>Resultado</small>
+        <div id="resultado">Aquí aparecerá la conversión.</div>
+      </div>
+    </section>
+    <a class="back" href="index.html">← Volver al inicio</a>
+  </main>
+  <footer>Felix Alejandro Sandoval Ramirez</footer>
+</body>
+</html>
